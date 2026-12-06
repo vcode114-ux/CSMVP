@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // 使用 ClassIsland 本体 Debug 构建启动，并通过 -epp 加载本插件的输出目录。
+      // 依赖 build.ps1 设置的环境变量（设置后需要重启 VS Code）：
+      //   ClassIsland_DebugBinaryFile / ClassIsland_DebugBinaryDirectory
+      "name": "调试 CSMVP (启动 ClassIsland)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build CSMVP",
+      "program": "${env:ClassIsland_DebugBinaryFile}",
+      "args": [
+        "-epp",
+        "${workspaceFolder}/bin/Debug/net8.0/"
+      ],
+      "cwd": "${env:ClassIsland_DebugBinaryDirectory}",
+      "console": "internalConsole",
+      "stopAtEntry": false
+    },
+    {
+      // 如果不想用 Debug 构建，可以直接附加到已运行的 ClassIsland 进程。
+      "name": ".NET Core Attach",
+      "type": "coreclr",
+      "request": "attach"
+    }
+  ]
+}

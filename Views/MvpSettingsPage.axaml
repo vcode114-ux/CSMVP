@@ -1,0 +1,246 @@
+<ci:SettingsPageBase x:Class="CSMVP.Views.MvpSettingsPage"
+                    xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    xmlns:ci="http://classisland.tech/schemas/xaml/core"
+                    xmlns:vm="clr-namespace:CSMVP.ViewModels"
+                    xmlns:models="clr-namespace:CSMVP.Models"
+                    mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+                    x:DataType="vm:MvpSettingsViewModel">
+    <ScrollViewer>
+        <StackPanel Margin="0 0 16 24" Spacing="8">
+
+            <TextBlock Text="MVP 特效" FontSize="20" FontWeight="SemiBold" Margin="0 0 0 4" />
+            <TextBlock Text="在指定时间点弹出 CS2 风格的结算横幅，并播放随机音乐盒。"
+                       Opacity="0.7" TextWrapping="Wrap" Margin="0 0 0 12" />
+
+            <TextBlock Text="触发时机" FontWeight="SemiBold" Margin="0 8 0 0" />
+            <Border BorderThickness="1" CornerRadius="6" Padding="12" BorderBrush="#22808080">
+                <StackPanel Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="上课时触发" VerticalAlignment="Center" />
+                        <ToggleSwitch Grid.Column="1" IsChecked="{Binding Settings.TriggerOnClass, Mode=TwoWay}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="下课时触发" VerticalAlignment="Center" />
+                        <ToggleSwitch Grid.Column="1" IsChecked="{Binding Settings.TriggerOnBreakingTime, Mode=TwoWay}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="放学时触发" VerticalAlignment="Center" />
+                        <ToggleSwitch Grid.Column="1" IsChecked="{Binding Settings.TriggerOnAfterSchool, Mode=TwoWay}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="玩家" FontWeight="SemiBold" Margin="0 12 0 0" />
+            <Border BorderThickness="1" CornerRadius="6" Padding="12" BorderBrush="#22808080">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="玩家 ID" />
+                    <TextBox Text="{Binding Settings.PlayerId, Mode=TwoWay}" Watermark="请输入玩家 ID" />
+
+                    <Grid ColumnDefinitions="*,Auto" Margin="0 4 0 0">
+                        <TextBlock Text="头像随机抽取" VerticalAlignment="Center" />
+                        <ToggleSwitch Grid.Column="1" IsChecked="{Binding Settings.RandomAvatar, Mode=TwoWay}" />
+                    </Grid>
+
+                    <TextBlock Text="头像文件夹（随机抽取时使用）" />
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBox Text="{Binding Settings.AvatarFolder, Mode=TwoWay}" Watermark="例如 D:\图片\头像" />
+                        <Button Grid.Column="1" Content="浏览" Margin="8 0 0 0" Click="OnBrowseAvatarFolder" />
+                    </Grid>
+
+                    <TextBlock Text="指定头像文件（不随机时使用）" />
+                    <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding IsAvatarFileEnabled}">
+                        <TextBox Text="{Binding Settings.AvatarPath, Mode=TwoWay}" Watermark="选择一个图片文件" />
+                        <Button Grid.Column="1" Content="浏览" Margin="8 0 0 0" Click="OnBrowseAvatarFile" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="音乐盒" FontWeight="SemiBold" Margin="0 12 0 0" />
+            <Border BorderThickness="1" CornerRadius="6" Padding="12" BorderBrush="#22808080">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="音乐盒文件夹" />
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <TextBox Text="{Binding Settings.MusicFolder, Mode=TwoWay}" Watermark="例如 D:\dsh工作区喵\MVP MUSIC" />
+                        <Button Grid.Column="1" Content="浏览" Margin="8 0 0 0" Click="OnBrowseMusicFolder" />
+                        <Button Grid.Column="2" Content="重新扫描" Margin="8 0 0 0" Click="OnRescanMusic" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto" Margin="0 4 0 0">
+                        <TextBlock Text="随机抽取音乐盒" VerticalAlignment="Center" />
+                        <ToggleSwitch Grid.Column="1" IsChecked="{Binding Settings.RandomMusicBox, Mode=TwoWay}" />
+                    </Grid>
+
+                    <TextBlock Text="指定音乐盒（不随机时使用）" />
+                    <ComboBox ItemsSource="{Binding MusicBoxes}"
+                              SelectedItem="{Binding SelectedMusicBox, Mode=TwoWay}"
+                              HorizontalAlignment="Stretch"
+                              IsEnabled="{Binding IsMusicBoxEnabled}"
+                              PlaceholderText="选择一首曲目">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:MusicBoxItem">
+                                <TextBlock Text="{Binding DisplayName}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <TextBlock Text="播放音量" />
+                    <Slider Minimum="0" Maximum="1" TickFrequency="0.05" IsSnapToTickEnabled="True"
+                            Value="{Binding Settings.Volume, Mode=TwoWay}" />
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="播放音乐" VerticalAlignment="Center" />
+                        <ToggleSwitch Grid.Column="1" IsChecked="{Binding Settings.PlayMusic, Mode=TwoWay}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="显示" FontWeight="SemiBold" Margin="0 12 0 0" />
+            <Border BorderThickness="1" CornerRadius="6" Padding="12" BorderBrush="#22808080">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="停留时长（秒）" />
+                    <NumericUpDown Value="{Binding Settings.DurationSeconds, Mode=TwoWay}"
+                                   Minimum="2" Maximum="60" Increment="1" FormatString="0" />
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="在副显示器上显示" VerticalAlignment="Center" />
+                        <ToggleSwitch Grid.Column="1" IsChecked="{Binding Settings.ShowOnSecondaryScreen, Mode=TwoWay}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="警方配色（CT 蓝色，关闭为匪方金色）" VerticalAlignment="Center" />
+                        <ToggleSwitch Grid.Column="1" IsChecked="{Binding UseCtColor, Mode=TwoWay}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto" Margin="0 4 0 0">
+                        <TextBlock Text="网格渐变速（档/秒，越小越慢）" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding Settings.GridSpeed, StringFormat='{}{0:0.0}'}" VerticalAlignment="Center" Margin="8 0 0 0" FontWeight="SemiBold" />
+                    </Grid>
+                    <Slider Minimum="0.2" Maximum="10" TickFrequency="0.1" IsSnapToTickEnabled="True"
+                            Value="{Binding Settings.GridSpeed, Mode=TwoWay}" />
+
+                    <Grid ColumnDefinitions="*,Auto" Margin="0 8 0 0">
+                        <TextBlock Text="横幅缩放（0.5 ~ 2.0）" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding Settings.BannerScale, StringFormat='{}{0:0.0}x'}" VerticalAlignment="Center" Margin="8 0 0 0" FontWeight="SemiBold" />
+                    </Grid>
+                    <Slider Minimum="0.5" Maximum="2.0" TickFrequency="0.1" IsSnapToTickEnabled="True"
+                            Value="{Binding Settings.BannerScale, Mode=TwoWay}" />
+
+                    <Grid ColumnDefinitions="*,Auto" Margin="0 4 0 0">
+                        <TextBlock Text="水平位置（%）" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding Settings.BannerHorizontalPercent, StringFormat='{}{0:0}%'}" VerticalAlignment="Center" Margin="8 0 0 0" FontWeight="SemiBold" />
+                    </Grid>
+                    <Slider Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                            Value="{Binding Settings.BannerHorizontalPercent, Mode=TwoWay}" />
+
+                    <Grid ColumnDefinitions="*,Auto" Margin="0 4 0 0">
+                        <TextBlock Text="垂直位置（%）" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding Settings.BannerVerticalPercent, StringFormat='{}{0:0}%'}" VerticalAlignment="Center" Margin="8 0 0 0" FontWeight="SemiBold" />
+                    </Grid>
+                    <Slider Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                            Value="{Binding Settings.BannerVerticalPercent, Mode=TwoWay}" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="名字（名单）" FontWeight="SemiBold" Margin="0 12 0 0" />
+            <Border BorderThickness="1" CornerRadius="6" Padding="12" BorderBrush="#22808080">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="名单文件（每行一个名字，# 开头为注释）" />
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <TextBox Text="{Binding Settings.RosterPath, Mode=TwoWay}" Watermark="选择一个 txt 文件" />
+                        <Button Grid.Column="1" Content="浏览" Margin="8 0 0 0" Click="OnBrowseRosterFile" />
+                        <Button Grid.Column="2" Content="重新加载" Margin="8 0 0 0" Click="OnReloadRoster" />
+                    </Grid>
+
+                    <TextBlock Text="横幅上显示的名字来源" Margin="0 4 0 0" />
+                    <RadioButton Content="固定玩家 ID" GroupName="NameMode"
+                                 IsChecked="{Binding NameModeFixed, Mode=TwoWay}" />
+                    <RadioButton Content="从名单里随机抽取" GroupName="NameMode"
+                                 IsChecked="{Binding NameModeRandom, Mode=TwoWay}" />
+                    <RadioButton Content="指定名单里的名字" GroupName="NameMode"
+                                 IsChecked="{Binding NameModeSpecified, Mode=TwoWay}" />
+
+                    <Grid ColumnDefinitions="*,Auto" IsEnabled="{Binding IsSpecifiedNameEnabled}">
+                        <TextBox Text="{Binding Settings.SpecifiedName, Mode=TwoWay}" Watermark="直接输入名字" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding RosterNames}"
+                                  SelectedItem="{Binding Settings.SpecifiedName, Mode=TwoWay}"
+                                  Margin="8 0 0 0" PlaceholderText="从名单选择" />
+                    </Grid>
+
+                    <TextBlock Text="名字与音乐盒绑定（有绑定时优先播放绑定的曲目）" Margin="0 4 0 0" />
+                    <Grid ColumnDefinitions="*,*,Auto,Auto">
+                        <ComboBox ItemsSource="{Binding RosterNames}"
+                                  SelectedItem="{Binding SelectedBindingName, Mode=TwoWay}"
+                                  PlaceholderText="选择名字" />
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding MusicBoxes}"
+                                  SelectedItem="{Binding SelectedBindingMusicBox, Mode=TwoWay}"
+                                  Margin="8 0 0 0" PlaceholderText="选择音乐盒">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="models:MusicBoxItem">
+                                    <TextBlock Text="{Binding DisplayName}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <Button Grid.Column="2" Content="绑定" Margin="8 0 0 0" Click="OnBindName" />
+                        <Button Grid.Column="3" Content="解除" Margin="8 0 0 0" Click="OnUnbindName" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding BindingItems}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:NameBindingItem">
+                                <Grid ColumnDefinitions="*,*" Margin="0 2">
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Music}" Opacity="0.75"
+                                               HorizontalAlignment="Right" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Web 指定名字" FontWeight="SemiBold" Margin="0 12 0 0" />
+            <Border BorderThickness="1" CornerRadius="6" Padding="12" BorderBrush="#22808080">
+                <StackPanel Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="启用 web 指定（下课显示前可从网页指定名字）" VerticalAlignment="Center" />
+                        <ToggleSwitch Grid.Column="1" IsChecked="{Binding Settings.WebAssignEnabled, Mode=TwoWay}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="端口" VerticalAlignment="Center" />
+                        <NumericUpDown Grid.Column="1" Value="{Binding Settings.WebPort, Mode=TwoWay}"
+                                       Minimum="1024" Maximum="65535" Increment="1" FormatString="0"
+                                       Width="140" Margin="8 0 0 0" />
+                    </Grid>
+
+                    <TextBlock TextWrapping="Wrap">
+                        <Run Text="访问地址：" /><Run Text="{Binding WebUrl}" FontWeight="SemiBold" />
+                    </TextBlock>
+
+                    <TextBlock Text="备选名字（下课前没有指定名字时显示，只有一个）" />
+                    <TextBox Text="{Binding WebBackup, Mode=TwoWay}" Watermark="输入备选名字" />
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="当前指派：" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding AssignedText}" VerticalAlignment="Center"
+                                   FontWeight="SemiBold" />
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="清空指派" Click="OnClearWebAssigned" />
+                        <Button Content="刷新状态" Click="OnRefreshWebState" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0 16 0 0">
+                <Button Content="预览 MVP 特效" Click="OnPreview" />
+                <Button Content="停止" Click="OnStopPreview" />
+                <Button Content="保存设置" Click="OnSave" />
+            </StackPanel>
+
+            <TextBlock Text="{Binding StatusText}" Opacity="0.75" TextWrapping="Wrap" Margin="0 8 0 0" />
+        </StackPanel>
+    </ScrollViewer>
+</ci:SettingsPageBase>

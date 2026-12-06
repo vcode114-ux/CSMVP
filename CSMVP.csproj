@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <LangVersion>13</LangVersion>
+        <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+        <EnableDynamicLoading>true</EnableDynamicLoading>
+        <Configurations>Debug;Release</Configurations>
+        <ClassIslandPluginSdkVersion>2.1.0.1</ClassIslandPluginSdkVersion>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="ClassIsland.PluginSdk" Version="$(ClassIslandPluginSdkVersion)">
+            <ExcludeAssets>runtime; native</ExcludeAssets>
+        </PackageReference>
+        <!--
+            这些程序集由 ClassIsland 本体提供，插件不能再打包一份：
+            否则插件会被加载到独立的 AssemblyLoadContext 中，
+            解析到不同版本的同名程序集，导致 PluginBase.Initialize 被认为“未实现”。
+        -->
+        <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2">
+            <ExcludeAssets>runtime; native</ExcludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.0">
+            <ExcludeAssets>runtime; native</ExcludeAssets>
+        </PackageReference>
+        <!--
+            NAudio 本体不带，必须随插件一起打包。
+            用途：借助 Windows Media Foundation 把 m4a/aac 解码成 PCM，
+            再交给 ClassIsland 的 IAudioService 播放（SoundFlow 自带解码器不支持 m4a）。
+        -->
+        <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+        <PackageReference Include="NAudio.WinMM" Version="2.2.1" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Update="manifest.yml">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Update="README.md">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+        <None Update="icon.png">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
+    </ItemGroup>
+
+</Project>

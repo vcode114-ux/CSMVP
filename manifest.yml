@@ -1,0 +1,13 @@
+# CSMVP 插件清单文件
+# 插件清单格式：https://docs.classisland.tech/dev/plugins/create-project.html#插件清单文件
+
+id: CSMVP
+name: CSMVP
+description: CS2 风格的 MVP 特效插件。
+entranceAssembly: "CSMVP.dll"
+url: https://classisland.tech
+author: CSMVP Contributors
+version: 1.0.0.0
+apiVersion: 2.1.0.1
+icon: icon.png
+readme: README.md

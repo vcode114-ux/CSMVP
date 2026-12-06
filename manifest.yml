@@ -3,10 +3,10 @@
 
 id: CSMVP
 name: CSMVP
-description: CS2 风格的 MVP 特效插件。
+description: 课表广播时播放 CS 风格 MVP 特效横幅，支持阵营配色、音乐盒封面、名单随机与 Web 指定名字。
 entranceAssembly: "CSMVP.dll"
-url: https://classisland.tech
-author: CSMVP Contributors
+url: https://github.com/vcode114-ux/CSMVP
+author: Vcode
 version: 1.0.0.0
 apiVersion: 2.1.0.1
 icon: icon.png

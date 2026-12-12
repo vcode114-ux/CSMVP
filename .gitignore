@@ -1,17 +1,7 @@
-## Build outputs
 bin/
 obj/
 cipx/
-
-## IDE
-.vs/
 *.user
 *.suo
-
-## OS
-Thumbs.db
-desktop.ini
-.DS_Store
-
-## Local logs / test data
-*.log
+.vs/
+DshWorkspace/

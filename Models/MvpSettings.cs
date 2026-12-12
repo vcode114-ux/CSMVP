@@ -10,7 +10,7 @@ public class MvpSettings : INotifyPropertyChanged
 {
     private bool _triggerOnBreakingTime = true;
     private bool _triggerOnAfterSchool = true;
-    private bool _triggerOnClass = true;
+    private bool _triggerOnClass;
     private string _playerId = "Player";
     private bool _randomAvatar = true;
     private string _avatarFolder = "";
